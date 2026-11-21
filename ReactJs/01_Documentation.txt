@@ -131,7 +131,7 @@ JSX is a syntax extension for JavaScript that allows us to write HTML-like code 
 JSX म्हणजे JavaScript साठी एक syntax extension आहे.
 
 याच्या मदतीने आपण JavaScript code मध्ये HTML सारखा दिसणारा code लिहू शकतो. त्यामुळे React मध्ये UI तयार करणे सोपे होते.
-
+ 
 Example:
 const element = <h1>Hello World</h1>;
 
