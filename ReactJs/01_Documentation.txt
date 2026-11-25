@@ -762,3 +762,44 @@ Custom Hooks allow you to reuse stateful logic between components.
 Easy to organize
 
 Related logic can be grouped together using Hooks such as useState() and useEffect().
+
+
+
+
+****************************************.Props pass as Children and Function.**************************************************************************************************************
+
+
+
+import { useState } from 'react'
+import Card from './Components/Card'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+  <div>
+<Card name="shrrutika Dhanad">
+<h1>learning react from Love Babbar</h1>
+<p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. 
+  Reiciendis voluptates consequuntur qui odit voluptas error quo magnam, necessitatibus vitae ipsam?</p>
+  <h2>Pritesh Bhagwan Dhanad</h2>
+</Card>
+<Card children="Main ek children hoo">
+ Hello jee kaise ho sare....!!   
+
+
+</Card>
+  </div>
+  )
+}
+
+export default App
+
+
+<Card children="Main ek children hoo">
+ Hello jee kaise ho sare....!!  ----------------->> it can ovveride this.
+
+
+ **************************************************************|||||*****************************************************************************************
+

@@ -1,0 +1,308 @@
+1. What are Props in React?
+Props means Properties.
+
+Props are used to pass data from one component to another component, mainly from a Parent Component to a Child Component.
+
+In simple words:
+- Parent component sends data.
+- Child component receives data.
+- Child component displays or uses that data.
+Marathi: Props म्हणजे Parent Component मधून Child Component कडे data पाठवण्याची पद्धत.
+Example 1: Without Props
+function Student() {
+  return (
+    <h1>My name is Shrutika</h1>
+  );
+}
+
+function App() {
+  return <Student />;
+}
+
+export default App;
+
+
+Here, the Student component always displays the same name.
+Example 2: With Props
+App.jsx (Parent Component)
+function App() {
+  return (
+    <div>
+      <Student name="Shrutika" />
+      <Student name="Tejashri" />
+      <Student name="Priya" />
+    </div>
+  );
+}
+
+export default App;
+
+
+Student.jsx (Child Component)
+function Student(props) {
+  return (
+    <h1>My name is {props.name}</h1>
+  );
+}
+
+export default Student;
+
+
+How props work
+Parent: App Component
+
+Sends name data
+
+Props
+
+Student
+
+Shrutika
+
+
+Student
+
+Tejashri
+
+
+Student
+
+Priya
+
+
+
+
+Output:
+My name is Shrutika
+My name is Tejashri
+My name is Priya
+
+
+Important: Props Destructuring
+Instead of writing props.name, you can directly use { name }.
+function Student({ name }) {
+  return <h1>My name is {name}</h1>;
+}
+
+
+Both approaches work.
+Important points about Props
+1. Props are read-only.
+2. Props are passed from parent to child.
+3. Props make components reusable.
+4. Props can contain strings, numbers, arrays, objects and functions.
+
+2. What is Props as Children?
+In React, children is a special prop.
+
+It is used to pass content between the opening and closing tags of a component.
+
+Marathi: जेव्हा आपण एखाद्या component च्या opening आणि closing tag च्या मध्ये content लिहितो, तेव्हा तो content children prop मधून मिळतो.
+Example
+function Card(props) {
+  return (
+    <div>
+      {props.children}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <Card>
+      <h1>Hello Shrutika!</h1>
+      <p>Welcome to React Learning.</p>
+    </Card>
+  );
+}
+
+export default App;
+
+
+Output:
+Hello Shrutika!
+Welcome to React Learning.
+How does it work?
+Look at this code:
+<Card>
+  <h1>Hello Shrutika!</h1>
+  <p>Welcome to React Learning.</p>
+</Card>
+
+
+Everything inside the Card tags becomes props.children.
+
+You can also write:
+function Card({ children }) {
+  return (
+    <div className="card">
+      {children}
+    </div>
+  );
+}
+
+
+Difference between Normal Props and Children Props
+Normal Props	Children Props
+Pass data using attributes	Pass content between tags
+name="Shrutika"	Content inside component tags
+props.name	props.children
+
+
+3. What are Functions in React?
+A function is a reusable block of code that performs a particular task.
+
+In React, we mainly use JavaScript functions to create functional components and handle events.
+
+There are three important concepts to understand.
+A. Function Component
+A function component is a JavaScript function that returns JSX.
+function Welcome() {
+  return <h1>Welcome to React!</h1>;
+}
+
+export default Welcome;
+
+
+Here, Welcome is a functional component.
+B. Event Handler Function
+We use functions to perform actions when users interact with the application.
+
+Example: Button click.
+function App() {
+
+  function handleClick() {
+    alert("Button clicked!");
+  }
+
+  return (
+    <button onClick={handleClick}>
+      Click Me
+    </button>
+  );
+}
+
+export default App;
+
+
+Important difference:
+<button onClick={handleClick}>
+
+
+This passes the function to React.
+<button onClick={handleClick()}>
+
+
+This calls the function immediately during rendering, which is usually not what we want.
+C. Passing Function as Props
+This is a very important React concept!
+
+A parent component can pass a function to a child component through props.
+
+Example:
+
+App.jsx (Parent)
+function App() {
+
+  function showMessage() {
+    alert("Hello Shrutika!");
+  }
+
+  return (
+    <Child handleClick={showMessage} />
+  );
+}
+
+export default App;
+
+
+Child.jsx
+function Child(props) {
+  return (
+    <button onClick={props.handleClick}>
+      Click Me
+    </button>
+  );
+}
+
+export default Child;
+
+
+When you click the button, the function defined in the parent component executes.
+Function passing flow
+Parent Component
+
+Defines showMessage()
+
+Function as Props
+
+Child Component
+
+Receives and calls the function
+Button clicked!
+
+
+Marathi: Parent component मध्ये function तयार करतो आणि तो Child component ला props द्वारे देतो. Child मध्ये button click केल्यावर तो function execute होतो.
+
+4. Real-world example: All three concepts together
+Let's combine normal props, children and function props.
+function Card({ name, children, onClick }) {
+  return (
+    <div>
+      <h2>{name}</h2>
+
+      {children}
+
+      <button onClick={onClick}>
+        View Profile
+      </button>
+    </div>
+  );
+}
+
+function App() {
+
+  function showProfile() {
+    alert("Profile opened!");
+  }
+
+  return (
+    <Card
+      name="Shrutika"
+      onClick={showProfile}
+    >
+      <p>I am a React Developer.</p>
+    </Card>
+  );
+}
+
+export default App;
+
+
+Here:
+- name → Normal prop.
+- children → Content between Card tags.
+- onClick → Function passed as prop.
+
+5. Interview Questions and Answers
+Q1. What are props in React?
+
+Props are used to pass data from a parent component to a child component.
+
+Q2. Are props mutable or immutable?
+
+Props are read-only. A child component should not modify its props.
+
+Q3. What is children in React?
+
+Children is a special prop used to access content passed between component tags.
+
+Q4. Can we pass a function as props?
+
+Yes. We can pass a function from parent to child and call it inside the child component.
+
+Q5. What is the difference between props and state?
+Props	State
+Passed by parent	Managed by component
+Read-only	Updated using setter functions
+Used to receive data	Used to manage changing data
