@@ -24,7 +24,7 @@ function App() {
     <Panel title="India"
      isActive={activeIndex===0} 
     onShow={()=>{setActiveIndex(0)}}>
-      India is the Popular Country, i also lives in India.
+      India is the Popular Country. So I'm Indian!
 
      </Panel>
 
