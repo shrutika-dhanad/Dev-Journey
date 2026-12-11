@@ -1,0 +1,191 @@
+Event Handling in React
+Event Handling in React means handling user actions such as clicking a button, typing in an input field, submitting a form, or moving the mouse.
+
+In simple words:
+
+Event Handling = Responding to user actions.
+
+For example:
+- When a user clicks a button → onClick
+- When a user types something → onChange
+- When a user submits a form → onSubmit
+- When a user moves the mouse → onMouseOver
+1. onClick Event
+onClick is used when we want to perform an action after clicking a button.
+
+Example:
+function App() {
+
+  function handleClick() {
+    alert("Hello Shrutika!");
+  }
+
+  return (
+    <div>
+      <button onClick={handleClick}>
+        Click Me
+      </button>
+    </div>
+  );
+}
+
+export default App;
+
+
+Explanation:
+1. handleClick() is a function.
+2. onClick is an event.
+3. When the user clicks the button, React calls handleClick.
+4. An alert message appears.
+Important
+ In React, write onClick, not onclick.
+2. onChange Event
+onChange is used to handle changes in input fields.
+
+Example:
+import { useState } from "react";
+
+function App() {
+
+  const [name, setName] = useState("");
+
+  function handleChange(e) {
+    setName(e.target.value);
+  }
+
+  return (
+    <div>
+      <input
+        type="text"
+        onChange={handleChange}
+        placeholder="Enter your name"
+      />
+
+      <h2>Hello {name}</h2>
+    </div>
+  );
+}
+
+export default App;
+
+
+Explanation:
+- useState("") stores the name.
+- onChange detects changes in the input.
+- e represents the event object.
+- e.target represents the input element.
+- e.target.value gets the value entered by the user.
+- setName() updates the state.
+3. onSubmit Event
+Used when a user submits a form.
+function App() {
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert("Form Submitted!");
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="text" placeholder="Enter Name" />
+
+      <button type="submit">
+        Submit
+      </button>
+    </form>
+  );
+}
+
+export default App;
+
+
+What is e.preventDefault()?
+
+It prevents the browser's default form submission behavior, such as reloading the page.
+4. Common React Events
+Event	Purpose
+onClick	Button click
+onChange	Input value changes
+onSubmit	Form submission
+onMouseOver	Mouse moves over an element
+onMouseOut	Mouse leaves an element
+onKeyDown	Keyboard key pressed
+onFocus	Input gets focus
+onBlur	Input loses focus
+
+5. Important Rules of Event Handling
+Rule 1: Use camelCase
+onClick
+onChange
+onSubmit
+
+
+Rule 2: Pass function reference
+
+Correct:
+<button onClick={handleClick}>Click</button>
+
+
+Incorrect:
+<button onClick={handleClick()}>Click</button>
+
+
+The second example calls the function immediately during rendering.
+
+Rule 3: Use an arrow function when passing arguments
+function App() {
+
+  function greet(name) {
+    alert("Hello " + name);
+  }
+
+  return (
+    <button onClick={() => greet("Shrutika")}>
+      Greet
+    </button>
+  );
+}
+
+
+
+6. Practice Task
+Let's check your understanding. Try answering these questions.
+React Event Handling Quiz
+3/3 answered
+
+Q1. Which event is used to handle button clicks in React?
+
+onChange
+
+onClick
+
+onSubmit
+
+
+
+
+Q2. What does e.target.value return?
+
+Input field value
+
+Button name
+
+Function name
+
+
+
+
+Q3. Why do we use e.preventDefault() in forms?
+
+To refresh the page
+
+To stop default browser behavior
+
+To delete input
+
+
+
+Check Answers
+Interview Answer: What is Event Handling in React?
+
+"Event handling in React is the process of handling user interactions such as clicks, typing, and form submissions. React uses camelCase event names like onClick, onChange, and onSubmit to handle these events

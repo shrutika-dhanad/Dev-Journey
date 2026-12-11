@@ -1,0 +1,53 @@
+
+********************************************************  useEffect Hook-> ******************************************************************* 
+
+Vaariation 1: Runs on every render
+
+useEffcet(()=>{
+    clg("i will run on each render.)
+})
+useEffect hook runs before every render,it first run and after that another work is done 
+
+variatio 2: runs on only 1st render.
+
+useEffect(()=>{
+
+clg("i will run only on 1st render");
+
+}, [])
+
+
+variation 3: it will run evry time  when the dependency list / state is update;
+
+useEffect(()=>{
+ clg("i will run when count update")
+},[count])
+
+
+variation 4 : multiple dependency : it will run if you jave multiple dependencies it runs on every states update
+
+useEffect(()=>{
+clg("i will run when count/total is updates)
+},[count, total])
+
+
+variation 5 : cleanup function : on every render the previous state is remove/unmounte and next  state is render
+ex- on evevry render the prev count is remove and new count value is displayed 
+
+when previous count is remove in that time the cleanup function is triggered.
+
+useEffect(()=>{
+    clg("count is updated..)
+
+    return ()=>{
+    clg("count is unmounted..)
+    }
+},[count ])
+
+
+******************************************************** 3. useContext Hook-> ******************************************************************* 
+useContext : -> 
+           1.create Context,
+           2.Provide,
+           3.consume 
+           

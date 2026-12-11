@@ -306,3 +306,657 @@ Props	State
 Passed by parent	Managed by component
 Read-only	Updated using setter functions
 Used to receive data	Used to manage changing data
+
+********************************************************************************************************************************************************
+
+What is Props Drilling in React?
+Props Drilling is a process of passing data from a parent component to a deeply nested child component through multiple intermediate components using props.
+
+In simple words:
+
+When a parent component wants to send data to a child component that is several levels below it, we have to pass props through every component in between. This is called Props Drilling.
+1. Example of Props Drilling
+Imagine we have three components:
+- App (Parent)
+- Parent
+- Child (Grandchild)
+App Component
+
+userName = "Shrutika"
+
+Pass userName as props
+
+Parent Component
+
+Receives userName and passes it further.
+
+Pass userName again
+
+Child Component
+
+Displays: Hello, Shrutika!
+
+
+2. React Code Example
+App.jsx (Grandparent Component)
+function App() {
+  const userName = "Shrutika";
+
+  return <Parent userName={userName} />;
+}
+
+export default App;
+
+
+Parent.jsx (Intermediate Component)
+function Parent({ userName }) {
+  return <Child userName={userName} />;
+}
+
+export default Parent;
+
+
+Child.jsx (Child Component)
+function Child({ userName }) {
+  return <h1>Hello, {userName}!</h1>;
+}
+
+export default Child;
+
+
+Output:
+Hello, Shrutika!
+
+Notice that the Parent component doesn't actually need the username for itself. It only passes the data to the Child component. This is Props Drilling.
+3. Disadvantages of Props Drilling
+1. Code complexity: Passing props through many components makes code difficult to manage.
+2. Unnecessary props: Intermediate components receive props they don't actually use.
+3. Maintenance difficulty: If the data changes, you may need to update multiple components.
+4. Less readability: Code becomes harder to understand.
+4. How can we avoid Props Drilling?
+React provides different solutions:
+- Context API: Share data between components without passing props at every level.
+- Redux Toolkit: Manage application-wide state.
+- Component composition: Structure components to reduce unnecessary prop passing.
+5. Interview Questions
+Q1. What is Props Drilling?
+
+Answer: Props drilling is the process of passing data from a parent component to deeply nested child components through intermediate components using props.
+
+Q2. How can we avoid Props Drilling?
+
+Answer: We can avoid props drilling using Context API, Redux Toolkit, and component composition.
+
+Q3. Is Props Drilling bad in React?
+
+Answer: Not always. For small applications, passing props is perfectly fine. But in large applications, excessive props drilling makes code difficult to maintain.
+
+6. Practice Question
+Suppose App passes data to A, A passes it to B, and B passes it to C. C displays the data. What is this process called?
+
+A. State Management
+
+B. Props Drilling
+
+C. Event Handling
+
+D. Conditional Rendering
+
+Check Answer
+
+Remember: Props Drilling = Passing props through multiple levels of components to reach a deeply nested child.
+
+
+********************************************************************************************************************************************************
+
+
+
+
+What is Props Drilling in React?
+Props Drilling is a process of passing data from a parent component to a deeply nested child component through multiple intermediate components using props.
+
+In simple words:
+
+When a parent component wants to send data to a child component that is several levels below it, we have to pass props through every component in between. This is called Props Drilling.
+1. Example of Props Drilling
+Imagine we have three components:
+- App (Parent)
+- Parent
+- Child (Grandchild)
+App Component
+
+userName = "Shrutika"
+
+Pass userName as props
+
+Parent Component
+
+Receives userName and passes it further.
+
+Pass userName again
+
+Child Component
+
+Displays: Hello, Shrutika!
+
+
+2. React Code Example
+App.jsx (Grandparent Component)
+function App() {
+  const userName = "Shrutika";
+
+  return <Parent userName={userName} />;
+}
+
+export default App;
+
+
+Parent.jsx (Intermediate Component)
+function Parent({ userName }) {
+  return <Child userName={userName} />;
+}
+
+export default Parent;
+
+
+Child.jsx (Child Component)
+function Child({ userName }) {
+  return <h1>Hello, {userName}!</h1>;
+}
+
+export default Child;
+
+
+Output:
+Hello, Shrutika!
+
+Notice that the Parent component doesn't actually need the username for itself. It only passes the data to the Child component. This is Props Drilling.
+3. Disadvantages of Props Drilling
+1. Code complexity: Passing props through many components makes code difficult to manage.
+2. Unnecessary props: Intermediate components receive props they don't actually use.
+3. Maintenance difficulty: If the data changes, you may need to update multiple components.
+4. Less readability: Code becomes harder to understand.
+4. How can we avoid Props Drilling?
+React provides different solutions:
+- Context API: Share data between components without passing props at every level.
+- Redux Toolkit: Manage application-wide state.
+- Component composition: Structure components to reduce unnecessary prop passing.
+5. Interview Questions
+Q1. What is Props Drilling?
+
+Answer: Props drilling is the process of passing data from a parent component to deeply nested child components through intermediate components using props.
+
+Q2. How can we avoid Props Drilling?
+
+Answer: We can avoid props drilling using Context API, Redux Toolkit, and component composition.
+
+Q3. Is Props Drilling bad in React?
+
+Answer: Not always. For small applications, passing props is perfectly fine. But in large applications, excessive props drilling makes code difficult to maintain.
+
+6. Practice Question
+Suppose App passes data to A, A passes it to B, and B passes it to C. C displays the data. What is this process called?
+
+A. State Management
+
+B. Props Drilling
+
+C. Event Handling
+
+D. Conditional Rendering
+
+Check Answer
+
+Remember: Props Drilling = Passing props through multiple levels of components to reach a deeply nested child.
+
+
+*************************************|| State Lifting || *************************************************************************************************
+1. What is State Lifting?
+Definition:
+
+Lifting State Up is a technique in React where we move the state from a child component to its nearest common parent component so that multiple child components can share and access the same data.
+
+In simple words:
+
+When two or more components need to use or update the same state, we move that state to their common parent.
+
+Marathi explanation:
+
+समजा आपल्या React application मध्ये दोन child components आहेत. दोन्ही components ला एकच data वापरायचा किंवा update करायचा आहे.
+
+अशा वेळी आपण state एका child component मध्ये न ठेवता त्यांच्या common parent component मध्ये ठेवतो.
+
+या process ला State Lifting म्हणतात.
+2. Why do we need State Lifting?
+Let's understand with an example.
+
+Suppose we have three components:
+- App (Parent Component)
+- Input (Child Component)
+- Display (Child Component)
+We want to:
+1. Enter a name in the Input component.
+2. Display that name in the Display component.
+Without State Lifting
+App (Parent)
+
+Input
+
+Own state
+
+
+Display
+
+Separate state
+
+
+
+Problem: Both components have separate states.
+
+
+With State Lifting
+App (Parent)
+
+Shared state: name
+
+Input
+
+Receives value and setter
+
+Display
+
+Receives value
+
+
+
+Solution: Parent manages the shared state.
+
+3. Practical Example Without State Lifting
+First, let's understand the problem.
+
+App.jsx
+import { useState } from "react";
+
+function Input() {
+  const [name, setName] = useState("");
+
+  return (
+    <input
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+    />
+  );
+}
+
+function Display() {
+  const [name, setName] = useState("");
+
+  return <h2>Hello {name}</h2>;
+}
+
+function App() {
+  return (
+    <>
+      <Input />
+      <Display />
+    </>
+  );
+}
+
+export default App;
+
+
+What is the problem here?
+- Input component has its own name state.
+- Display component has a different name state.
+- When you enter Shrutika in Input, Display cannot access that value.
+Why?
+
+Because both components have independent states.
+
+Marathi: दोन्ही components मध्ये वेगवेगळे state आहेत. त्यामुळे Input मध्ये बदल केलेला data Display component ला मिळत नाही.
+4. Practical Example With State Lifting
+Now let's solve the problem.
+
+We will move the name state into the common parent component (App).
+Correct approach
+App.jsx (Parent Component)
+import { useState } from "react";
+import Input from "./Input";
+import Display from "./Display";
+
+function App() {
+
+  const [name, setName] = useState("");
+
+  return (
+    <>
+      <h1>State Lifting Example</h1>
+
+      <Input name={name} setName={setName} />
+
+      <Display name={name} />
+    </>
+  );
+}
+
+export default App;
+
+
+Input.jsx (Child Component)
+function Input({ name, setName }) {
+
+  return (
+    <input
+      type="text"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      placeholder="Enter your name"
+    />
+  );
+}
+
+export default Input;
+
+
+Display.jsx (Child Component)
+function Display({ name }) {
+
+  return (
+    <h2>Hello, {name}</h2>
+  );
+}
+
+export default Display;
+
+
+5. Understand the flow of data
+Let's understand how this code works.
+App Component
+const [name, setName] = useState("");
+
+
+Parent stores the state
+
+Pass props down
+
+Input
+setName(
+  e.target.value
+)
+
+
+Updates parent state through callback
+
+
+Display
+{name}
+
+
+Displays updated value
+
+
+
+
+Step-by-step execution:
+1. App creates state using useState("").
+2. App passes name and setName to Input through props.
+3. User types something in the Input field.
+4. onChange calls setName(e.target.value).
+5. Parent's state gets updated.
+6. React re-renders the affected components.
+7. Display receives the updated name through props.
+This is how State Lifting works.
+6. Try the example yourself
+Here is a small interactive example of State Lifting.
+Parent component – App
+Shared state
+
+The parent stores and manages both values.
+
+Name (Input child)
+
+Age (Input child)
+
+
+Display child component
+Hello, Shrutika Dhanad!
+Your age is 21.
+
+This component receives values from the parent.
+
+Reset example
+Notice: The input controls and display above represent separate child components, while the shared values are managed by their parent.
+7. Important concepts related to State Lifting
+Concept	Meaning
+State	Stores component data
+Parent component	Holds the shared state
+Child component	Receives data through props
+Props	Pass data from parent to child
+Callback function	Allows child to request a parent state update
+Re-render	React updates the UI after state changes
+
+State Lifting vs Props Drilling
+These two concepts are related, but they are not the same.
+State Lifting	Props Drilling
+Moves state to a common parent	Passes props through multiple component levels
+Helps share state	Helps transmit data
+Manages shared state at the right level	Can make data passing complicated
+
+Important: State lifting can sometimes lead to props drilling, but they are different concepts.
+8. Real-world examples of State Lifting
+1. Shopping cart: Multiple product components update a shared cart count.
+2. Search application: Search input sends a query to a product list.
+3. Login form: Different form fields share data with a parent.
+4. Tabs: Parent manages which tab is active.
+5. Accordion: Parent manages which panel is open.
+9. React Interview Questions
+Q1. What is State Lifting in React?
+
+Answer: State lifting is a technique in React where we move state from a child component to its nearest common parent component so that multiple child components can share the same data.
+
+Q2. Why do we use State Lifting?
+
+Answer: We use state lifting when multiple components need to access or update the same state.
+
+Q3. Where should we store shared state?
+
+Answer: We should store shared state in the nearest common parent component of the components that need it.
+
+Q4. How does a child component update parent state?
+
+Answer: The parent passes a state updater function to the child through props. The child calls that function to request an update.
+
+Q5. Does State Lifting use props?
+
+Answer: Yes. We use props to pass state values and callback functions from the parent to child components.
+
+10. Practice Task
+Try to solve this task yourself.
+
+Build a Counter Application using State Lifting.
+
+Requirements:
+- Create one Parent component.
+- Create two Child components.
+- Parent should manage the counter state.
+- First child should have an Increment button.
+- Second child should have a Decrement button.
+- Display the counter value in the Parent component.
+- Counter should not go below zero.
+Interview check: Where should the counter state be stored if both children need to update it?
+
+In the Parent component
+
+In the first Child component
+
+In both Child components separately
+
+Check answer
+Remember this simple rule:
+
+State Lifting = Move state to the nearest common parent + Pass data and updater functions through props.
+
+This is the main concept you should understand before learning Context API and Redux Toolkit in React.
+
+
+********************************************************************************************************************************************************
+
+<button onClick={()=> setShowed(!show)}>
+  show / hide
+</button>
+{show && <h2>hello shrutika</h2>}
+
+explain me  this  program
+Let's understand this React code line by line in simple English + Marathi. 😊
+
+Your code uses two important React concepts:
+
+onClick event
+
+Conditional Rendering using &&
+
+1. Your code
+<button onClick={() => setShowed(!show)}>
+  Show / Hide
+</button>
+
+{show && <h2>Hello Shrutika</h2>}
+
+First, you need to define the state:
+
+import { useState } from 'react';
+
+function App() {
+  const [show, setShowed] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setShowed(!show)}>
+        Show / Hide
+      </button>
+
+      {show && <h2>Hello Shrutika</h2>}
+    </div>
+  );
+}
+
+export default App;
+
+2. Understand each line
+Line 1: useState
+
+const [show, setShowed] = useState(false);
+
+Here we create a state variable.
+
+show → Stores the current value (true or false).
+
+setShowed → Updates the value of show.
+
+useState(false) → Initially, the value is false.
+
+Marathi:
+
+सुरुवातीला show ची value false आहे. म्हणजे Hello Shrutika हा message स्क्रीनवर दिसणार नाही.
+
+Line 2: Button and onClick
+
+<button onClick={() => setShowed(!show)}>
+  Show / Hide
+</button>
+
+Let's understand this part:
+
+button → Creates a button.
+
+onClick → Executes a function when the button is clicked.
+
+() => → Arrow function.
+
+setShowed() → Updates the state.
+
+!show → Changes the current boolean value to its opposite.
+
+What does ! mean?
+
+! is called the NOT operator.
+
+Current value
+
+!show
+
+true
+
+false
+
+false
+
+true
+
+Marathi: !show म्हणजे show ची उलटी value.
+
+जर show ची value false असेल तर !show true होईल आणि उलट.
+
+Line 3: Conditional Rendering
+
+{show && <h2>Hello Shrutika</h2>}
+
+Here we use the logical AND (&&) operator.
+
+It means:
+
+If show is true → Display the heading.
+
+If show is false → Do not display the heading.
+
+Marathi: जर show true असेल तर Hello Shrutika हा message दिसेल. जर false असेल तर message दिसणार नाही.
+
+3. Understand the complete execution (Dry Run)
+Step 1: Initially
+
+show = false
+Show / Hide
+
+Hello Shrutika is hidden
+Step 2: After first click
+
+show = true
+Show / Hide
+
+Hello Shrutika
+Step 3: After second click
+
+show = false
+Show / Hide
+
+Hello Shrutika is hidden again
+4. Try it yourself!
+Click this button to understand how your code works.
+
+Live Show / Hide example
+Current state: false
+
+5. Interview-ready answer
+Question: How do you show and hide an element in React?
+
+Answer:
+
+"We can show and hide elements in React using conditional rendering. We can use the useState hook to manage the state and the logical AND operator to conditionally display an element. When the state is true, the element is displayed; when false, it is hidden."
+
+One important question for you:
+
+What will happen if we change this code?
+
+onClick={() => setShowed(show)}
+
+A. The message will show and hide.
+
+B. The message will always remain hidden (if initially false).
+
+C. The message will always disappear.
+
+
+***************************************************************************************************************************
+
+
