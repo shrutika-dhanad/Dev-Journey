@@ -40,6 +40,7 @@ public/: This directory contains the public assets of your app.
 Features in React Js:-
 
 React offers some outstanding features that make it the most widely adopted library for frontend app development.
+
  Here is the list of those salient features.
 
  What is JSX in React?
@@ -321,6 +322,7 @@ function App() {
 }
 
 export default App;
+
 
 
 Here, useState() is a React Hook that lets us store and update the count value.
