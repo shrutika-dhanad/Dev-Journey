@@ -22,9 +22,7 @@ function App() {
         <div id='container' style={{backgroundColor : theme ==='light' ? "pink" : "black"} }>
           <ChildA/>
         </div>
-       
- 
-
+        
       </ThemeContext.Provider>
     
      </UserContext.Provider>
