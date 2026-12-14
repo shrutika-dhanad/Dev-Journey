@@ -12,13 +12,15 @@ function App() {
   return (
  <div>
 
-   {/* <LoggerComponet/>  //runs on every render  */}
+   <LoggerComponet/>  
+   
+   {/* //runs on every render  */}
    {/* <TimerComponet/> */}
     {/* <DataFetcher/> */}
 
     {/* <ResizeWinWidth/> */}
      
-     <MultiEffectComponent/>
+     {/* <MultiEffectComponent/> */}
 
  </div>
   )
