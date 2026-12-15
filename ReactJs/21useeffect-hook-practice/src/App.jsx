@@ -33,7 +33,7 @@ function App() {
       <h2>Count : {count }</h2>
       
       {/* <NavBar color={"navy " + "Blue "  + color}/> */}
-     {/* <CountCompoUSingCleanUp /> 200 */}
+     <CountCompoUSingCleanUp /> 200
         
 
     </div>

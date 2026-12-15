@@ -6,7 +6,6 @@ function App() {
   const [Clicks, setClicks] = useState(0)
 
   function handleClickOutSide(){
-     
      setClicks(Clicks=> Clicks+1);
   }
 
