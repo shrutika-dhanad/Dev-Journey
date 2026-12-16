@@ -3,6 +3,7 @@ import './App.css'
 import FetchList from './Components/fetchList';
 import DebouncedSearch from './Components/DebouncedSearch';
 import FetchDataPractice from './Components/FetchDataPractice';
+import DarkModeToggle from './Components/DarkModeToggle';
 const App = () => {
 
   const [user , setUser]= useState(null);
@@ -71,6 +72,14 @@ useEffect(()=>{
 <h2>I am Practicng the Data fetching.....!</h2>
 <FetchDataPractice />
  
+
+ <br />
+<br /> 
+<hr />
+<hr />
+
+<h2>Dark And Light Toggle Project </h2>
+ <DarkModeToggle/>
     </div>
   )
 }
