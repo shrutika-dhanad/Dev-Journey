@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import './App.css'
-
+import FetchList from './Components/fetchList';
+import DebouncedSearch from './Components/DebouncedSearch';
+import FetchDataPractice from './Components/FetchDataPractice';
 const App = () => {
 
   const [user , setUser]= useState(null);
@@ -39,8 +41,36 @@ useEffect(()=>{
           (
             <h3>Loading Data </h3>
           )
-        }
+         }
+  
+  <hr />
+  <hr />
+  <br />
+  <br />
 
+  
+   {/* <FetchList/> */}
+<hr />
+<hr />
+<br />
+<div className='searchbound'>
+
+<DebouncedSearch/>
+
+
+
+
+
+
+
+</div>
+<br />
+<br /> 
+<hr />
+<hr />
+<h2>I am Practicng the Data fetching.....!</h2>
+<FetchDataPractice />
+ 
     </div>
   )
 }
