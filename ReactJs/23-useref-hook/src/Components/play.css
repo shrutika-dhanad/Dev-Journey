@@ -1,0 +1,14 @@
+.main{
+    background-color: #fff;
+    margin: 3rem;
+    padding: 2rem ;
+}
+.btnvdo{
+    margin: 2rem;
+    gap:20px;
+    height: 40px;
+    width: 80px;
+    background-color: navy;
+    border-color: 2px solid white;
+
+}

@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import './App.css'
 import StopWatch from './Components/StopWatch'
+import ClickCounter from './Components/ClickCounter';
+import FocusInput from './Components/FocusInput'
+import ScrollImage from './Components/ScrollImage'
+import PlayAndPauseVDO from './Components/PlayAndPauseVDO';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -19,7 +21,7 @@ function handleClick(){
 function changeColor(){
     btnRef.current.style.backgroundColor="red"
 }
-   
+  
 
   return (
    <div>
@@ -37,6 +39,29 @@ function changeColor(){
         <div>
           <StopWatch />
         </div>
+
+
+        <br />
+        <hr />
+
+        <div>
+          <ClickCounter/>
+        </div>
+
+        <br />
+        <hr />
+   
+   <div>
+    <FocusInput />
+   </div>
+   <div>
+    <ScrollImage/>
+   </div>
+   <br />
+   <hr />
+    
+    <PlayAndPauseVDO/>
+
    </div>
   )
 }
