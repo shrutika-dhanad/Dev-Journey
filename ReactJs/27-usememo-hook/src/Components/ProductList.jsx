@@ -79,10 +79,14 @@ return student.filter((stud)=>stud.priceOfProduct <= maxPrice)
  {
     filteredProductList.map((stud)=>(
 
-       <p key={stud.id}>
-       {stud.name} -- {stud.priceOfProduct} 
+      //  <p key={stud.id}>
+      //  {stud.name} -- {stud.priceOfProduct} 
 
-       </p>
+      //  </p>
+
+      <p key={stud.id}> 
+      {stud.name}--Rs{stud.priceOfProduct}
+      </p>
    
     ))
  }
