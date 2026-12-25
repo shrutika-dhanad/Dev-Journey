@@ -8,8 +8,21 @@ function App() {
       id: 3, name : "Vaibhavi",
       id: 4, name : "Raj",
 
-    }
+    },
+
   ]
+
+
+  let details=[
+      {
+   id:101 , nameOfStudent:"Shrutika Dhanad"
+      },
+      {
+        id:102 , nameOfStudent:"Vaibhavi  Bornare"
+
+      },
+      
+    ]
   return (
     <div>
       <h1>Student List</h1>
@@ -32,6 +45,21 @@ function App() {
           </h3>
         ))
       }
+    </div>
+
+    <div>
+
+
+    {
+      details.map((det)=>(
+        <p key={det.id}>
+  
+         {det.nameOfStudent} 
+
+        </p>
+      ))
+    }
+
     </div>
 
     </div>
