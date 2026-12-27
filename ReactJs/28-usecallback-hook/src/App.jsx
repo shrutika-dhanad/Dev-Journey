@@ -5,6 +5,7 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import ChildComponent from './Components/ChildComponent'
 import ExpensiveCalculation from './Components/ExpensiveCalculation'
+import CallBackHookPractice from './Components/CallBackHookPractice'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -51,6 +52,11 @@ function App() {
      <h2>Expensive Calculation Project..</h2>
      <ExpensiveCalculation/>      
     </div>
+
+  <hr />
+  <br />
+
+  <CallBackHookPractice/>
 </div>
 
   )
