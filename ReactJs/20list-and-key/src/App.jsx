@@ -53,7 +53,7 @@ function App() {
     {
       details.map((det)=>(
         <p key={det.id}>
-  
+      
          {det.nameOfStudent} 
 
         </p>
